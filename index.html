@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أسئلة المؤشرات التفاعلية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FAF7F2,#141922);--card:light-dark(#FFFFFF,#1C2330);--line:light-dark(#E6DFD3,#2E3747);--ink:light-dark(#2D3436,#E8ECF2);--mute:light-dark(#636E72,#9AA5B4);--navy:light-dark(#1B2A4A,#C9D6F2);--navybg:#1B2A4A;--teal:light-dark(#1F6F78,#5FC0C9);--amber:#D9822B;--amberink:light-dark(#A55A12,#F2B36B);--coral:light-dark(#C84B31,#F08A72);--sage:light-dark(#2E7D5B,#6FD1A2);--ok:light-dark(#EDF7F2,#17352A);--bad:light-dark(#FDF2F0,#3A211C);--warm:light-dark(#FFF8EE,#2E2619);--sum:light-dark(#E8F4F5,#16343A);--code:#1E2430;--codebar:#2C3547}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 'IBM Plex Sans Arabic',Tahoma,sans-serif;overflow-x:clip}
+.en{font-family:Inter,'IBM Plex Sans Arabic',sans-serif;direction:ltr;unicode-bidi:isolate}
+code,.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-ligatures:none;direction:ltr;unicode-bidi:isolate}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);padding:12px max(3vw,16px) 10px}
+.tr{display:flex;align-items:center;gap:14px}
+.badge{flex:none;width:56px;height:56px;border-radius:16px;background:var(--navybg);color:#fff;display:grid;place-items:center;font:800 22px Inter,sans-serif}
+.tt{flex:1}
+.kw{margin:0;color:var(--teal);font:600 14px Inter,sans-serif;direction:ltr;text-align:right}
+.tt h1{margin:0;font-size:clamp(22px,2.6vw,34px);line-height:1.15;color:var(--navy)}
+.tools{display:flex;gap:8px}
+.ib{height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
+.street{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:thin}
+.stop{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;padding:0 2px;min-width:44px}
+.roof{width:34px;height:14px;clip-path:polygon(50% 0,100% 100%,0 100%);background:var(--line)}
+.hb{width:28px;height:24px;border-radius:0 0 5px 5px;background:var(--line);display:grid;place-items:center;font:700 13px Inter,sans-serif;color:var(--mute)}
+.stop small{font-size:12px;color:var(--mute);white-space:nowrap}
+.stop.done .roof,.stop.done .hb{background:color-mix(in srgb,var(--teal) 45%,var(--bg))}
+.stop.done .hb{color:#fff}
+.stop.on .roof,.stop.on .hb{background:var(--amber)}
+.stop.on .hb{color:#fff}
+.stop.on small{color:var(--amberink);font-weight:700}
+</style>
+<header class="top">
+  <div class="tr">
+    <div class="badge" id="secNo">·</div>
+    <div class="tt"><p class="kw" id="secKw">Basics</p><h1 id="secTitle">الأساسيات</h1></div>
+    <div class="tools"><button class="ib" id="fsBtn" title="ملء الشاشة (F)">ملء الشاشة</button></div>
+  </div>
+  <nav class="street" id="street" aria-label="أجزاء العرض"></nav>
+</header>
+
+<style>
+.stage{max-width:1280px;margin:0 auto;padding:18px max(3vw,16px) 28px}
+.after{margin:0 0 12px;color:var(--mute);font-size:15px}
+.after b{color:var(--teal)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;box-shadow:0 10px 30px rgba(27,42,74,.07);padding:clamp(16px,2.2vw,30px);display:flex;flex-direction:column;gap:16px}
+.qh{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.type{padding:6px 16px;border-radius:999px;font-weight:700;font-size:16px;color:#fff;background:var(--teal)}
+.t-fill{background:var(--sage)}.t-bug,.t-crash{background:var(--coral)}.t-order,.t-decl{background:var(--navybg)}.t-mem,.t-trips{background:var(--amber)}
+.count{color:var(--mute);font-size:15px}
+.dots{display:flex;gap:6px;margin-inline-start:auto}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--line);border:0;padding:0}
+.dot.on{background:var(--amber);width:28px;border-radius:6px}
+.q{margin:0;font-size:clamp(20px,2.2vw,30px);line-height:1.45;font-weight:700;color:var(--navy)}
+.q code{color:var(--teal);font-size:.92em}
+.body{display:grid;gap:18px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
+.body.one{grid-template-columns:minmax(0,1fr)}
+@media(max-width:860px){.body{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="stage">
+  <p class="after" id="after"></p>
+  <article class="card" id="card" aria-live="polite"></article>
+</main>
+
+<style>
+.ed{background:var(--code);border-radius:16px;border-top:14px solid var(--codebar);overflow:hidden;position:relative}
+.ed pre{margin:0;padding:16px 20px;overflow-x:auto;font:400 clamp(15px,1.45vw,23px)/1.55 'JetBrains Mono',ui-monospace,monospace;font-variant-ligatures:none;color:#F1F5F9;direction:ltr;text-align:left}
+.cp{position:absolute;top:-12px;left:10px;height:30px;padding:0 10px;border-radius:8px;border:0;background:var(--codebar);color:#C9D2DE;font:600 12px Inter,sans-serif}
+.term{background:#12161F;color:#9FE0B9;border:2px solid var(--codebar);border-radius:14px;padding:10px 18px;font:400 clamp(14px,1.3vw,20px)/1.5 'JetBrains Mono',monospace;font-variant-ligatures:none;direction:ltr;text-align:left;margin:0;white-space:pre-wrap}
+.k1{color:#7CC4FA}.k2{color:#F5C07A}.k3{color:#8C98AB}
+.blank{display:inline-block;min-width:3ch;border:0;border-bottom:3px dashed var(--amber);background:rgba(217,130,43,.16);color:transparent;border-radius:4px;padding:0 4px;font:inherit;font-variant-ligatures:none;line-height:1.3;vertical-align:baseline}
+.blank.show{color:#FFD9A8;background:rgba(217,130,43,.32);border-bottom-style:solid}
+</style>
+
+<style>
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opts.col{grid-template-columns:minmax(0,1fr)}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{display:flex;align-items:center;gap:14px;text-align:right;padding:14px 16px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-size:clamp(17px,1.7vw,24px);font-weight:600;min-height:64px}
+.opt .l{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--sum);color:var(--teal);font-weight:800}
+.opt pre{margin:0;font:400 clamp(14px,1.25vw,19px)/1.45 'JetBrains Mono',monospace;font-variant-ligatures:none;direction:ltr;text-align:left;white-space:pre-wrap;flex:1}
+.opt.pick{border-color:var(--amber);background:var(--warm)}
+.opt.right{border-color:var(--sage);background:var(--ok)}
+.opt.right .l{background:var(--sage);color:#fff}
+.opt.wrong{border-color:var(--coral);background:var(--bad)}
+.lines{list-style:none;margin:0;padding:10px 0;background:var(--code);border-radius:16px;border-top:14px solid var(--codebar);direction:ltr}
+.ln{display:flex;gap:14px;width:100%;border:0;background:none;text-align:left;padding:3px 18px;font:400 clamp(15px,1.45vw,23px)/1.55 'JetBrains Mono',monospace;font-variant-ligatures:none;color:#F1F5F9;white-space:pre;overflow-x:auto}
+.ln i{font-style:normal;color:#5B6779;width:2ch;flex:none;text-align:right}
+.ln.pick{background:rgba(217,130,43,.22);box-shadow:inset 4px 0 var(--amber)}
+.ln.bad{background:rgba(200,75,49,.32);box-shadow:inset 4px 0 #F08A72}
+.ln.fixd{background:rgba(46,125,91,.32);box-shadow:inset 4px 0 #6FD1A2;color:#CFF5E2}
+.ln .on{flex:none;min-width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--amber);color:#fff;font:800 16px Inter,sans-serif}
+.ln .on.ok{background:var(--sage)}.ln .on.no{background:var(--coral)}
+</style>
+
+<style>
+.rows{display:flex;flex-direction:column;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:16px;border:1.5px solid var(--line);background:var(--card)}
+.row pre{margin:0;background:var(--code);color:#F1F5F9;border-radius:12px;padding:10px 14px;font:400 clamp(14px,1.3vw,20px)/1.5 'JetBrains Mono',monospace;font-variant-ligatures:none;direction:ltr;text-align:left;overflow-x:auto}
+.pair{display:flex;gap:8px}
+.yn{height:48px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:17px;white-space:nowrap}
+.yn.pick{border-color:var(--amber);background:var(--warm)}
+.yn.right{border-color:var(--sage);background:var(--ok);color:var(--sage)}
+.yn.wrong{border-color:var(--coral);background:var(--bad);color:var(--coral)}
+.note{grid-column:1/-1;margin:0;font-size:16px;color:var(--mute)}
+.flip{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:12px;align-items:center;text-align:right;padding:12px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--card)}
+@media(max-width:600px){.flip,.row{grid-template-columns:minmax(0,1fr)}}
+.flip code{font-size:clamp(16px,1.5vw,24px);color:var(--teal);font-weight:600;text-align:left}
+.flip .ans{font-size:clamp(16px,1.5vw,23px);font-weight:600;color:transparent;background:repeating-linear-gradient(135deg,var(--line) 0 8px,transparent 8px 16px);border-radius:10px;padding:6px 10px;min-height:44px}
+.flip.show .ans{color:var(--sage);background:var(--ok)}
+</style>
+
+<style>
+.street2{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;padding:18px 10px 8px;border-radius:18px;background:linear-gradient(var(--warm),var(--card));border:1.5px solid var(--line);direction:ltr}
+.hs{display:flex;flex-direction:column;align-items:center;width:clamp(96px,10vw,132px)}
+.hs .rf{width:100%;height:clamp(34px,3.4vw,46px);clip-path:polygon(50% 0,100% 100%,0 100%);background:#3E6FA8}
+.hs.pp .rf{background:#7B5EA7}
+.hs .wl{width:86%;background:#F3E6D0;border:2px solid #C9B48F;border-top:0;border-radius:0 0 10px 10px;padding:6px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.hs .ad{font:700 clamp(13px,1.1vw,16px) Inter,sans-serif;color:#1B2A4A;background:#fff;border-radius:6px;padding:0 6px}
+.hs .vl{min-width:70%;text-align:center;font:600 clamp(16px,1.6vw,24px) 'JetBrains Mono',monospace;font-variant-ligatures:none;color:#1B2A4A;background:#fff;border:2px solid #C9B48F;border-radius:8px;padding:2px 6px;transition:background .4s}
+.hs .vl s{color:#9a8c75;font-size:.7em;margin-inline-end:4px}
+.hs.chg .vl{background:#FFD9A8;border-color:var(--amber)}
+.hs .nm{margin-top:6px;font:600 clamp(14px,1.3vw,19px) 'JetBrains Mono',monospace;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:0 8px}
+</style>
+
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{height:52px;padding:0 22px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:17px}
+.btn.main{background:var(--navybg);border-color:var(--navybg);color:#fff}
+.btn.main[aria-pressed=true]{background:var(--sage);border-color:var(--sage)}
+.timer{display:flex;align-items:center;gap:8px}
+.timer b{font:800 22px Inter,sans-serif;color:var(--amberink);min-width:3ch;text-align:center}
+.timer b.out{color:var(--coral)}
+.sp{flex:1}
+.exp{display:none;margin:0;padding:14px 20px;border-radius:14px;background:var(--sum);border-right:8px solid var(--teal);font-size:clamp(17px,1.6vw,23px);font-weight:600;color:var(--navy);line-height:1.6}
+.exp.show{display:block}
+.exp code{color:var(--teal)}
+.keys{margin:14px 0 0;color:var(--mute);font-size:14px}
+.keys kbd{font:600 13px Inter,sans-serif;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 6px;background:var(--card)}
+footer{max-width:1280px;margin:0 auto;padding:6px max(3vw,16px) 26px;color:var(--mute);font-size:14px}
+footer a{color:var(--teal)}
+</style>
+<footer>
+  <p class="keys"><kbd>Space</kbd> اكشف الجواب · <kbd>←</kbd> السؤال التالي · <kbd>→</kbd> السابق · <kbd>T</kbd> المؤقت · <kbd>N</kbd> الجزء التالي · <kbd>F</kbd> ملء الشاشة</p>
+  <p>إعداد: ريم النفيسة · <a href="https://github.com/ReemNfis" class="en">github.com/ReemNfis</a></p>
+</footer>
+
+<script>
+{
+const R = String.raw;
+const TYPES = {out:'وش يطبع؟', fill:'كمّل الكود', bug:'اصطد الخطأ', crash:'تطيح ولا تمشي؟', order:'رتّب الأسطر', mem:'الذاكرة قبل وبعد', fix:'اختر الإصلاح', decl:'ترجم التعريف', trips:'كم رحلة؟', pick:'اختر التعريف'};
+const AR = ['أ','ب','ج','د'];
+
+const S = [
+{id:'basics', no:'·', kw:'Basics · Operators · if · for', title:'الأساسيات', after:'بعد شرائح <b>الأساسيات (1/5 إلى 5/5)</b>', qs:[
+ {t:'out', q:'وش يطبع البرنامج؟', code:R`int a = 7, b = 2;
+
+printf("%d %d\n", a / b, a % b);`, o:['3.5 1','3 1','3 2','1 3'], a:1, x:'القسمة بين <code>int</code> تقطع الكسر: <code>7 / 2 = 3</code>، و <code>7 % 2 = 1</code> هو الباقي.'},
+ {t:'bug', q:'المفروض يطبع five بس لو x فعلاً 5. وين الخطأ؟', lines:['int x = 3;','','if (x = 5)','    printf("five\\n");'], bad:2, fix:'if (x == 5)', x:'<code>=</code> إسناد مو مقارنة. ومع خياراتنا (<code>-Wall -Werror</code>) يوقف المترجم: <code>suggest parentheses around assignment used as truth value</code>.'},
+ {t:'fill', q:'كمّلي الكود عشان يطبع: 0 1 2', code:R`int i;
+
+for (i = 0; i [[<]] 3; i[[++]])
+    printf("%d ", i);`, x:'<code>i < 3</code> يوقف قبل 3، و <code>i++</code> يزيد واحد كل لفة.'}
+]},
+{id:'p1', no:'01', kw:'Memory · Address · Value · &', title:'الذاكرة والعنوان', after:'بعد شرائح <b>الجزء 1</b>', qs:[
+ {t:'fill', q:'وش ينكتب في الفراغ؟ الأول يطبع القيمة، والثاني يطبع العنوان.', code:R`int cakes = 5;
+
+printf("%d\n", [[cakes]]);            /* 5 */
+printf("%p\n", (void *)[[&cakes]]);   /* 0x7ffd... */`, x:'اسم المتغير يعطي القيمة، و <code>&</code> قبله يعطي رقم البيت.'},
+ {t:'fix', q:'المترجم رفض السطر وطلع: error: format \'%p\' expects argument of type \'void *\'. وش الإصلاح؟', code:R`printf("%p\n", &cakes);`, o:[R`printf("%d\n", &cakes);`, R`printf("%p\n", (void *)&cakes);`, R`printf("%p\n", cakes);`], a:1, codeOpts:true, x:'<code>%p</code> تبي <code>(void *)</code>. و <code>%d</code> مع عنوان غلط، و <code>cakes</code> بدون <code>&</code> قيمة مو عنوان.'},
+ {t:'mem', q:'بعد السطر هذا، وش يتغير في الشارع؟', houses:[{a:1000,n:'cakes',v:'5'},{a:1004,n:'price',v:'12'}], code:R`price = cakes + 1;`, after:{price:'6'}, x:'يتغير اللي داخل البيت 1004 بس. العناوين ما تتغير أبد.'}
+]},
+{id:'p2', no:'02', kw:'Pointer · int *p · Dereference', title:'المؤشر', after:'بعد شرائح <b>الجزء 2</b>', qs:[
+ {t:'mem', q:'سارة (p) معها ورقة فيها 1000. وش يصير بعد السطر؟', houses:[{a:1000,n:'cakes',v:'5'},{a:2000,n:'p',v:'1000',pp:1}], code:R`*p = 7;`, after:{cakes:'7'}, x:'<code>*p</code> يعني: روح للبيت اللي رقمه في الورقة (1000) واكتب 7. الورقة نفسها ما تغيّرت.'},
+ {t:'out', q:'وش يطبع؟', code:R`int a = 3, b = 8;
+int *p = &a;
+
+*p = 10;
+p = &b;
+*p = *p + 1;
+printf("%d %d\n", a, b);`, o:['3 9','10 8','10 9','11 8'], a:2, x:'أول <code>*p</code> غيّر <code>a</code> لـ 10. بعدها الورقة صارت على <code>b</code>، فـ <code>b</code> صار 9.'},
+ {t:'bug', q:'وين الخطأ؟', lines:['int cakes = 5;','int *p;','','*p = &cakes;','printf("%d\\n", *p);'], bad:3, fix:'p = &cakes;', x:'العنوان مكانه الورقة <code>p</code>، مو داخل البيت <code>*p</code>. المترجم يقول: <code>assignment to \'int\' from \'int *\'</code>.'}
+]},
+{id:'p3', no:'03', kw:'Pass by value · Pass by reference', title:'المؤشرات مع الدوال', after:'بعد شرائح <b>الجزء 3</b>', qs:[
+ {t:'out', q:'وش يطبع؟', code:R`void reset(int n)
+{
+    n = 0;
+    printf("%d ", n);
+}
+
+int x = 5;
+reset(x);
+printf("%d\n", x);`, o:['0 0','0 5','5 5','5 0'], a:1, x:'الدالة أخذت نسخة. صفّرت النسخة وطبعتها، و <code>x</code> الأصلي باقي 5.'},
+ {t:'fill', q:'كمّلي الكود عشان الدالة تزيد الكيك فعلاً.', code:R`void add_one(int [[*]]n)
+{
+    [[*]]n = *n + 1;
+}
+
+add_one([[&]]cakes);`, x:'الوصفة: <code>&</code> في النداء، و <code>int *</code> في المعامل، و <code>*</code> في الكتابة.'},
+ {t:'fix', q:'الدالة ما تبدّل a و b في main. أي نسخة تصلحها؟', code:R`void swap(int a, int b)
+{
+    int t = a;
+
+    a = b;
+    b = t;
+}`, o:[R`void swap(int *a, int *b)
+{
+    int t = *a;
+
+    *a = *b;
+    *b = t;
+}  /* swap(&x, &y); */`, R`void swap(int *a, int *b)
+{
+    int *t = a;
+
+    a = b;
+    b = t;
+}  /* swap(&x, &y); */`, R`int swap(int a, int b)
+{
+    return (b);
+}`], a:0, codeOpts:true, x:'الثانية تبدّل الأوراق بس، والبيوت تبقى. الصح نكتب في البيوت عبر <code>*a</code> و <code>*b</code>.'}
+]},
+{id:'p4', no:'04', kw:'Wild · NULL · Dangling · Segmentation fault', title:'أخطاء المؤشرات', after:'بعد شرائح <b>الجزء 4</b>', qs:[
+ {t:'crash', q:'كل سطرين: البرنامج يكمل عادي، ولا يطيح بـ Segmentation fault؟', rows:[
+   {c:R`int *p = NULL;
+*p = 5;`, y:1, n:'تفتح ورقة فاضية.'},
+   {c:R`int x;
+int *p = &x;
+*p = 5;`, y:0, n:'الورقة فيها عنوان صالح.'},
+   {c:R`char *s = "Hi";
+s[0] = 'J';`, y:1, n:'النص الثابت للقراءة بس.'},
+   {c:R`int *p = NULL;
+if (p != NULL)
+    *p = 5;`, y:0, n:'الفحص حماها.'}]},
+ {t:'bug', q:'وين الخطأ؟', lines:['int *p = malloc(sizeof(int));','','if (p == NULL)','    return (1);','*p = 5;','free(p);','printf("%d\\n", *p);'], bad:6, fix:'printf قبل free(p)، وبعد free نكتب: p = NULL;', x:'بعد <code>free</code> صارت <code>p</code> مؤشر معلّق (Dangling): البيت انهدم والورقة باقية.'},
+ {t:'fill', q:'كمّلي عشان الكود يصير آمن.', code:R`int *p = [[NULL]];
+
+if (p [[!=]] NULL)
+    *p = 5;`, x:'نبدأ الورقة فاضية بقصد (<code>NULL</code>)، ونفحصها قبل ما نفتحها.'}
+]},
+{id:'p5', no:'05', kw:'Array · Pointer arithmetic', title:'المصفوفات وحساب المؤشرات', after:'بعد شرائح <b>الجزء 5</b>', qs:[
+ {t:'out', q:'وش يطبع؟', code:R`int a[4] = {10, 20, 30, 40};
+int *p = a;
+
+p++;
+printf("%d %d\n", *p, *(p + 2));`, o:['10 30','20 40','20 30','11 13'], a:1, x:'<code>p++</code> نقل الورقة لـ <code>a[1]</code> (20)، و <code>p + 2</code> يوصل لـ <code>a[3]</code> (40).'},
+ {t:'mem', q:'الورقة p على أول بيت (3000). وش يتغير؟', houses:[{a:3000,n:'sales[0]',v:'10'},{a:3004,n:'sales[1]',v:'20'},{a:3008,n:'sales[2]',v:'30'},{a:3012,n:'sales[3]',v:'40'},{a:5000,n:'p',v:'3000',pp:1}], code:R`p = p + 2;
+*p = 99;`, after:{'sales[2]':'99', p:'3008'}, x:'<code>+ 2</code> يعني بيتين، و <code>int</code> يأخذ 4 بايت، فالورقة صارت 3008. بعدها نكتب 99 في ذاك البيت.'},
+ {t:'bug', q:'البرنامج يطبع رقم غريب في الآخر. وين الخطأ؟', lines:['int sales[4] = {10, 20, 30, 40};','int i;','','for (i = 0; i <= 4; i++)','    printf("%d\\n", sales[i]);'], bad:3, fix:'for (i = 0; i < 4; i++)', x:'آخر بيت هو <code>sales[3]</code>. و <code>sales[4]</code> برا الشارع (Out of bounds).'}
+]},
+{id:'p6', no:'06', kw:"String · char * · '\\0'", title:'النصوص', after:'بعد شرائح <b>الجزء 6</b>', qs:[
+ {t:'out', q:'وش يطبع؟', code:R`char s[] = "Cake";
+
+printf("%lu\n", (unsigned long)sizeof(s));`, o:['4','5','8','6'], a:1, x:'أربع حروف، وبعدها <code>\'\\0\'</code>: خمس خانات.'},
+ {t:'order', q:'رتّبي الأسطر عشان تصير دالة تحسب طول النص.', lines:['int my_strlen(char *s)','{','    int n = 0;','','    while (s[n] != \'\\0\')','        n++;','    return (n);','}'], mix:[4,0,6,2,5,7,1,3], x:'نمشي حرف حرف لين نوصل <code>\'\\0\'</code>، وعدد الخطوات هو الطول.'},
+ {t:'fix', q:'البرنامج يطيح: Segmentation fault. وش الإصلاح؟', code:R`char *s = "Hi";
+s[0] = 'J';`, o:[R`char s[] = "Hi";
+s[0] = 'J';`, R`char *s = "Hi";
+*s = "J";`, R`char *s = "Hi";
+s = 'J';`], a:0, codeOpts:true, x:'<code>char s[]</code> ينسخ النص في بيوتك فتقدرين تعدلين. و <code>char *</code> يشير لنص ثابت للقراءة بس.'}
+]},
+{id:'p7', no:'07', kw:'Pointer to pointer · int **', title:'مؤشر لمؤشر', after:'بعد شرائح <b>الجزء 7</b>', qs:[
+ {t:'mem', q:'جود (pp) معها ورقة درج سارة. وش يتغير بعد السطرين؟', houses:[{a:1000,n:'x',v:'4'},{a:1004,n:'y',v:'6'},{a:2000,n:'p',v:'1000',pp:1},{a:3000,n:'pp',v:'2000',pp:1}], code:R`*pp = &y;
+**pp = 8;`, after:{p:'1004', y:'8'}, x:'<code>*pp</code> رحلة وحدة: يغيّر ورقة سارة لـ 1004. و <code>**pp</code> رحلتين: يكتب 8 في بيت y.'},
+ {t:'trips', q:'في نفس الشارع (قبل التغيير): وش تعطي كل عبارة؟ وكم رحلة؟', items:[['pp','0 رحلات: 3000 هو عنوان الورقة p? لا، قيمة pp نفسها 2000'],['*pp','رحلة وحدة: 1000 (اللي في ورقة سارة)'],['**pp','رحلتين: 4 (اللي في بيت x)'],['&pp','عنوان جود نفسها: 3000']], x:'كل <code>*</code> رحلة. بدون نجمة تاخذين اللي في الورقة نفسها.'},
+ {t:'fill', q:'كمّلي عشان الدالة تفضّي ورقة سارة نفسها.', code:R`void set_null(int [[**]]pp)
+{
+    [[*]]pp = NULL;
+}
+
+set_null([[&]]p);`, x:'عشان تغيّرين <code>p</code> من داخل دالة، ترسلين عنوانها (<code>&p</code>)، والمعامل يصير <code>int **</code>.'}
+]},
+{id:'p8', no:'08', kw:'Array of pointers · 2D array', title:'مصفوفة المؤشرات والمصفوفة الثنائية', after:'بعد شرائح <b>الجزء 8</b>', qs:[
+ {t:'out', q:'وش يطبع؟', code:R`char *w[] = {"red", "blue", NULL};
+
+printf("%c\n", w[1][0]);`, o:['r','b','blue','l'], a:1, x:'<code>w[1]</code> هي "blue"، و <code>[0]</code> أول حرف فيها.'},
+ {t:'fill', q:'كمّلي عشان يطبع كل القائمة ويوقف في الآخر.', code:R`char *menu[] = {"Cake", "Tart", "Pie", [[NULL]]};
+int i = 0;
+
+while (menu[i] != NULL)
+{
+    printf("%s\n", menu[i]);
+    [[i++]];
+}`, x:'<code>NULL</code> في آخر القائمة علامة النهاية، والحلقة توقف عندها.'},
+ {t:'fix', q:'المترجم رفض: incompatible pointer type. وش الإصلاح؟', code:R`int grid[2][3];
+void f(int **g);
+
+f(grid);`, o:[R`void f(int g[][3], int rows);`, R`void f(int *g[3]);`, R`void f(int ***g);`], a:0, codeOpts:true, x:'العمارة <code>grid</code> بيوت متلاصقة بلا أوراق، فالدالة لازم تعرف طول الصف: <code>int g[][3]</code>.'}
+]},
+{id:'p9', no:'09', kw:'Stack · Heap · malloc · free', title:'الذاكرة الديناميكية', after:'بعد شرائح <b>الجزء 9</b>', qs:[
+ {t:'order', q:'رتّبي الأسطر: احجزي، افحصي، استخدمي، رجّعي.', lines:['int *a = malloc(3 * sizeof(int));','if (a == NULL)','    return (1);','a[0] = 10;','printf("%d\\n", a[0]);','free(a);','a = NULL;'], mix:[3,5,0,6,2,4,1], x:'الترتيب ثابت: <code>malloc</code> ← فحص <code>NULL</code> ← استخدام ← <code>free</code> ← <code>NULL</code>.'},
+ {t:'crash', q:'يكمل ولا يطيح؟', rows:[
+   {c:R`int *p = malloc(sizeof(int));
+free(p);
+free(p);`, y:1, n:'free مرتين: double free detected.'},
+   {c:R`int *p = malloc(sizeof(int));
+free(p);
+p = NULL;
+free(p);`, y:0, n:'free(NULL) ما يسوي شي.'},
+   {c:R`int *p = malloc(4 * sizeof(int));
+if (p == NULL)
+    return (1);
+p[0] = 1;
+free(p);`, y:0, n:'حجز وفحص ورجّع: سليم.'}]},
+ {t:'bug', q:'وين الخطأ؟', lines:['int *bad(void)','{','    int x = 5;','','    return (&x);','}'], bad:4, fix:'نحجز في الـ Heap: int *x = malloc(sizeof(int)); ثم *x = 5; return (x);', x:'<code>x</code> ساكن في الـ Stack وينهد مع الدالة. المترجم: <code>function returns address of local variable</code>.'}
+]},
+{id:'p10', no:'10', kw:'struct · typedef · . · ->', title:'الهياكل', after:'بعد شرائح <b>الجزء 10</b>', qs:[
+ {t:'fill', q:'ثلاث طرق لنفس الحقل. كمّلي الفراغات.', code:R`typedef struct
+{
+    char *name;
+    int price;
+} item_t;
+
+item_t cake;
+item_t *p = &cake;
+
+cake[[.]]price = 12;
+p[[->]]price = 15;
+([[*p]]).price = 20;`, x:'النقطة مع الـ <code>struct</code> نفسه، و <code>-></code> مع الورقة، و <code>(*p).</code> نفس <code>-></code>.'},
+ {t:'out', q:'وش يطبع؟', code:R`char name[] = "Cake";
+item_t a;
+
+a.name = name;
+name[0] = 'B';
+printf("%s\n", a.name);`, o:['Cake','Bake','B','خطأ ترجمة'], a:1, x:'<code>a.name</code> نسخ العنوان بس (Shallow copy)، فالاثنين يشوفون نفس البيوت.'},
+ {t:'fix', q:'المترجم رفض السطر. وش الإصلاح؟', code:R`item_t *p = &cake;
+
+*p.price = 15;`, o:[R`p->price = 15;`, R`*p->price = 15;`, R`p.price = 15;`], a:0, codeOpts:true, x:'النقطة أقوى من النجمة، فـ <code>*p.price</code> تنقرى <code>*(p.price)</code>. الصح <code>p->price</code>.'}
+]},
+{id:'p11', no:'11', kw:'Function pointer · Callback · Dispatch table', title:'مؤشرات الدوال', after:'بعد شرائح <b>الجزء 11</b>', qs:[
+ {t:'out', q:'وش يطبع؟', code:R`int twice(int n) { return (n * 2); }
+int square(int n) { return (n * n); }
+
+int (*f)(int) = twice;
+printf("%d ", f(5));
+f = square;
+printf("%d\n", f(5));`, o:['10 10','25 10','10 25','5 5'], a:2, x:'الورقة <code>f</code> أشرت على <code>twice</code> ثم على <code>square</code>.'},
+ {t:'fill', q:'كمّلي دالة apply عشان تستقبل أي دالة وتطبقها.', code:R`int apply(int x, int [[(*f)]](int))
+{
+    return ([[f]](x));
+}
+
+apply(4, [[square]]);   /* 16 */`, x:'المعامل ورقة لدالة: <code>int (*f)(int)</code>، ونرسل اسم الدالة بدون أقواس.'},
+ {t:'fix', q:'المترجم رفض السطر الثاني. وش الإصلاح؟', code:R`int *f(int);
+
+f = twice;`, o:[R`int (*f)(int);`, R`int *(f)(int);`, R`int f(int);`], a:0, codeOpts:true, x:'بدون أقواس صارت <code>f</code> دالة ترجع <code>int *</code>. الأقواس <code>(*f)</code> تخليها ورقة لدالة.'}
+]},
+{id:'p12', no:'12', kw:'Declaration · Right-left rule', title:'قراءة التعريفات', after:'بعد شرائح <b>الجزء 12</b>', qs:[
+ {t:'decl', q:'اقرئي كل تعريف بالعربي (ابدئي من الاسم: يمين ثم يسار).', items:[['int *a[3];','a مصفوفة من 3 أوراق، كل ورقة لـ int'],['int (*p)[3];','p ورقة لمصفوفة من 3 int'],['char **argv;','argv ورقة لورقة لـ char'],['int (*f)(int);','f ورقة لدالة تاخذ int وترجع int'],['int *g(int);','g دالة تاخذ int وترجع ورقة لـ int']], x:'<code>[ ]</code> مصفوفة، و <code>( )</code> دالة، و <code>*</code> ورقة لـ. والأقواس تقلب الترتيب.'},
+ {t:'pick', q:'أي تعريف معناه: n مصفوفة من 5 أوراق لـ char؟', o:[R`char (*n)[5];`, R`char *n[5];`, R`char **n;`], a:1, codeOpts:true, x:'من الاسم يمين: <code>[5]</code> مصفوفة من 5، ثم يسار: <code>*</code> ورقة لـ <code>char</code>.'}
+]},
+{id:'p13', no:'13', kw:'Command-line arguments · argc · argv', title:'وسائط سطر الأوامر', after:'بعد شرائح <b>الجزء 13</b>', qs:[
+ {t:'out', q:'شغّلنا: ./shop 4 -6 10. وش يطبع؟', code:R`printf("%d %s\n", argc, argv[1]);`, run:'$ ./shop 4 -6 10', o:['3 4','4 4','4 ./shop','3 -6'], a:1, x:'اسم البرنامج نفسه يُحسب، فـ <code>argc = 4</code>، و <code>argv[1]</code> هو "4".'},
+ {t:'trips', q:'مع ./shop 4 -6 10: وش تعطي كل عبارة؟', items:[['argv[0]','"./shop"'],['argv[2]','"-6" (نص، مو رقم)'],['argv[1][0]',"'4' (حرف)"],['**argv',"'.' أول حرف في اسم البرنامج"],['argv[4]','NULL: نهاية القائمة']], x:'<code>argv</code> قائمة نصوص آخرها <code>NULL</code>، وكل <code>[ ]</code> أو <code>*</code> رحلة.'},
+ {t:'fill', q:'كمّلي عشان يجمع الأرقام. الناتج المطلوب: 8', code:R`int i, sum = 0;
+
+for (i = [[1]]; i < argc; i++)
+    sum += [[atoi]](argv[i]);
+printf("%d\n", sum);`, run:'$ ./shop 4 -6 10', x:'نبدأ من 1 عشان نتخطى اسم البرنامج، و <code>atoi</code> يحوّل النص لرقم: 4 + (-6) + 10 = 8.'},
+ {t:'crash', q:'شغّلنا البرنامج بدون وسائط: ./prog. يكمل ولا يطيح؟', rows:[
+   {c:R`int n = atoi(argv[1]);`, y:1, n:'argv[1] هنا NULL.'},
+   {c:R`if (argc < 2)
+    return (1);
+int n = atoi(argv[1]);`, y:0, n:'فحصنا العدد قبل.'}]}
+]}
+];
+S[7].qs[1].items[0][1] = '0 رحلات: 2000 (اللي في ورقة جود نفسها)';
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TK = /(\/\*[\s\S]*?\*\/)|("(?:[^"\\\n]|\\.)*")|('(?:[^'\\\n]|\\.)')|(#include)|\b(int|char|void|double|long|unsigned|const|return|if|else|for|while|struct|typedef|sizeof|NULL)\b/g;
+function hl(raw) {
+  let out = '', last = 0, m;
+  TK.lastIndex = 0;
+  while ((m = TK.exec(raw))) {
+    out += esc(raw.slice(last, m.index));
+    const cls = m[1] ? 'k3' : (m[2] || m[3]) ? 'k2' : 'k1';
+    out += '<span class="' + cls + '">' + esc(m[0]) + '</span>';
+    last = TK.lastIndex;
+  }
+  return out + esc(raw.slice(last));
+}
+function codeHTML(src) {
+  return src.split(/\[\[([\s\S]*?)\]\]/).map((seg, i) => i % 2
+    ? '<button class="blank" data-a="' + esc(seg) + '" style="min-width:' + (seg.length + 1) + 'ch" aria-label="فراغ">' + esc(seg) + '</button>'
+    : hl(seg)).join('');
+}
+const plain = src => src.replace(/\[\[([\s\S]*?)\]\]/g, '$1');
+const editor = src => '<div class="ed"><button class="cp" data-copy="' + esc(plain(src)) + '">نسخ</button><pre>' + codeHTML(src) + '</pre></div>';
+const qText = s => esc(s).replace(/(\.\/\S+(?: [-\d]+)*|error: [^.؟]+|Segmentation fault|incompatible pointer type)/g, '<code>$1</code>');
+
+let si = 0, qi = 0, shown = false, timer = null, left = 0;
+try { const h = location.hash.slice(1); const f = S.findIndex(s => s.id === h); if (f >= 0) si = f; } catch (e) {}
+
+function street() {
+  $('#street').innerHTML = S.map((s, i) => '<button class="stop ' + (i === si ? 'on' : i < si ? 'done' : '') + '" data-s="' + i + '" aria-label="' + esc(s.title) + '"><span class="roof"></span><span class="hb">' + (i ? i : '·') + '</span><small>' + esc(i ? 'الجزء ' + i : 'الأساسيات') + '</small></button>').join('');
+}
+
+function body(q) {
+  const T = q.t;
+  if (T === 'out' || T === 'fix' || T === 'pick') {
+    const left = q.code ? editor(q.code) + (q.run ? '<p class="term">' + esc(q.run) + '</p>' : '') : '';
+    const opts = '<div class="opts' + (q.codeOpts || !q.code ? ' col' : '') + '">' + q.o.map((o, i) => '<button class="opt" data-o="' + i + '"><span class="l">' + AR[i] + '</span>' + (q.codeOpts ? '<pre>' + hl(o) + '</pre>' : '<span class="mono">' + esc(o) + '</span>') + '</button>').join('') + '</div>';
+    return '<div class="body' + (q.code ? '' : ' one') + '"><div>' + left + '</div>' + opts + '</div>';
+  }
+  if (T === 'fill') return '<div class="body one">' + editor(q.code) + (q.run ? '<p class="term">' + esc(q.run) + '</p>' : '') + '</div>';
+  if (T === 'bug') return '<div class="body one"><ol class="lines">' + q.lines.map((l, i) => '<li><button class="ln" data-l="' + i + '"><i>' + (i + 1) + '</i><span>' + hl(l) + '</span></button></li>').join('') + '</ol></div>';
+  if (T === 'order') return '<div class="body"><ol class="lines" id="mix">' + q.mix.map(i => '<li><button class="ln" data-k="' + i + '"><span class="on" hidden></span><span>' + (hl(q.lines[i]) || ' ') + '</span></button></li>').join('') + '</ol><div id="right"></div></div>';
+  if (T === 'crash') return '<div class="rows">' + q.rows.map((r, i) => '<div class="row"><pre>' + hl(r.c) + '</pre><div class="pair"><button class="yn" data-r="' + i + '" data-v="0">يكمل</button><button class="yn" data-r="' + i + '" data-v="1">يطيح</button></div><p class="note" hidden>' + esc(r.n) + '</p></div>').join('') + '</div>';
+  if (T === 'mem') return '<div class="body one">' + streetHTML(q, false) + editor(q.code) + '</div>';
+  if (T === 'decl' || T === 'trips') return '<div class="rows">' + q.items.map((it, i) => '<button class="flip" data-f="' + i + '"><code>' + esc(it[0]) + '</code><span class="ans">' + esc(it[1]) + '</span></button>').join('') + '</div>';
+  return '';
+}
+
+function streetHTML(q, done) {
+  return '<div class="street2" id="mem">' + q.houses.map(h => {
+    const nv = done && q.after[h.n] !== undefined;
+    return '<div class="hs' + (h.pp ? ' pp' : '') + (nv ? ' chg' : '') + '"><div class="rf"></div><div class="wl"><span class="ad">' + h.a + '</span><span class="vl">' + (nv ? '<s>' + esc(h.v) + '</s>' + esc(q.after[h.n]) : esc(h.v)) + '</span></div><span class="nm">' + esc(h.n) + '</span></div>';
+  }).join('') + '</div>';
+}
+
+function render() {
+  const s = S[si], q = s.qs[qi];
+  shown = false; stopTimer();
+  $('#secNo').textContent = s.no; $('#secKw').textContent = s.kw; $('#secTitle').textContent = s.title;
+  $('#after').innerHTML = 'تُعرض ' + s.after + ' · ' + s.qs.length + ' أسئلة';
+  street();
+  $('#card').innerHTML =
+    '<div class="qh"><span class="type t-' + q.t + '">' + TYPES[q.t] + '</span><span class="count">سؤال ' + (qi + 1) + ' من ' + s.qs.length + '</span><div class="dots">' + s.qs.map((_, i) => '<button class="dot' + (i === qi ? ' on' : '') + '" data-q="' + i + '" aria-label="سؤال ' + (i + 1) + '"></button>').join('') + '</div></div>' +
+    '<p class="q">' + qText(q.q) + '</p>' + body(q) +
+    '<p class="exp" id="exp">' + q.x + '</p>' +
+    '<div class="ctl"><button class="btn main" id="rev" aria-pressed="false">اكشف الجواب</button><button class="btn" id="tmr">مؤقت 30 ثانية</button><span class="timer"><b id="tm"></b></span>' + (q.t === 'order' ? '<button class="btn" id="clr">امسح الترتيب</button>' : '') + '<span class="sp"></span><button class="btn" id="prev">السابق</button><button class="btn" id="next">' + (qi < s.qs.length - 1 ? 'السؤال التالي' : si < S.length - 1 ? 'الجزء التالي' : 'من البداية') + '</button></div>';
+  window.__ord = [];
+}
+
+function reveal() {
+  const s = S[si], q = s.qs[qi];
+  if (shown) return; shown = true; stopTimer();
+  $('#rev').setAttribute('aria-pressed', 'true'); $('#rev').textContent = 'انكشف الجواب';
+  $('#exp').classList.add('show');
+  const T = q.t;
+  if (T === 'out' || T === 'fix' || T === 'pick') document.querySelectorAll('.opt').forEach(b => { const i = +b.dataset.o; if (i === q.a) b.classList.add('right'); else if (b.classList.contains('pick')) b.classList.add('wrong'); });
+  if (T === 'fill') document.querySelectorAll('.blank').forEach(b => b.classList.add('show'));
+  if (T === 'bug') {
+    const ln = document.querySelectorAll('.ln');
+    ln[q.bad].classList.add('bad');
+    const li = document.createElement('li');
+    li.innerHTML = '<button class="ln fixd"><i>✓</i><span>' + hl(q.fix) + '</span></button>';
+    ln[q.bad].parentElement.after(li);
+  }
+  if (T === 'order') {
+    document.querySelectorAll('#mix .ln').forEach(b => { const k = +b.dataset.k, on = b.querySelector('.on'), mine = window.__ord.indexOf(k); on.hidden = false; on.textContent = k + 1; on.className = 'on ' + (mine === -1 ? '' : mine === k ? 'ok' : 'no'); });
+    $('#right').innerHTML = editor(q.lines.join('\n'));
+  }
+  if (T === 'crash') document.querySelectorAll('.row').forEach((row, i) => { const y = q.rows[i].y; row.querySelectorAll('.yn').forEach(b => { if (+b.dataset.v === y) b.classList.add('right'); else if (b.classList.contains('pick')) b.classList.add('wrong'); }); row.querySelector('.note').hidden = false; });
+  if (T === 'mem') $('#mem').outerHTML = streetHTML(q, true);
+  if (T === 'decl' || T === 'trips') document.querySelectorAll('.flip').forEach(b => b.classList.add('show'));
+}
+
+function stopTimer() { clearInterval(timer); timer = null; const t = $('#tm'); if (t) { t.textContent = ''; t.className = ''; } }
+function startTimer() {
+  stopTimer(); left = 30; $('#tm').textContent = left;
+  timer = setInterval(() => { left--; const t = $('#tm'); if (!t) return stopTimer(); t.textContent = left > 0 ? left : 'انتهى الوقت'; if (left <= 0) { t.className = 'out'; clearInterval(timer); } }, 1000);
+}
+function go(dir) {
+  const s = S[si];
+  if (dir > 0) { if (qi < s.qs.length - 1) qi++; else { si = (si + 1) % S.length; qi = 0; } }
+  else { if (qi > 0) qi--; else if (si > 0) { si--; qi = S[si].qs.length - 1; } }
+  setHash(); render(); window.scrollTo({top: 0});
+}
+function setHash() { try { history.replaceState(null, '', '#' + S[si].id); } catch (e) {} }
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  const q = S[si].qs[qi];
+  if (t.dataset.s) { si = +t.dataset.s; qi = 0; setHash(); render(); return; }
+  if (t.dataset.q) { qi = +t.dataset.q; render(); return; }
+  if (t.id === 'rev') return reveal();
+  if (t.id === 'tmr') return startTimer();
+  if (t.id === 'next') return go(1);
+  if (t.id === 'prev') return go(-1);
+  if (t.id === 'clr') { window.__ord = []; document.querySelectorAll('#mix .on').forEach(o => { o.hidden = true; }); return; }
+  if (t.id === 'fsBtn') { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); } catch (err) {} return; }
+  if (t.classList.contains('cp')) { try { navigator.clipboard.writeText(t.dataset.copy).then(() => { t.textContent = 'انتسخ'; setTimeout(() => t.textContent = 'نسخ', 1500); }, () => { t.textContent = 'ما انتسخ'; }); } catch (err) { t.textContent = 'ما انتسخ'; } return; }
+  if (t.classList.contains('blank')) { t.classList.add('show'); return; }
+  if (shown) { if (t.classList.contains('flip')) t.classList.add('show'); return; }
+  if (t.classList.contains('opt')) { document.querySelectorAll('.opt').forEach(b => b.classList.remove('pick')); t.classList.add('pick'); return; }
+  if (t.classList.contains('yn')) { t.parentElement.querySelectorAll('.yn').forEach(b => b.classList.remove('pick')); t.classList.add('pick'); return; }
+  if (t.classList.contains('flip')) { t.classList.add('show'); return; }
+  if (t.classList.contains('ln') && q.t === 'bug') { document.querySelectorAll('.ln').forEach(b => b.classList.remove('pick')); t.classList.add('pick'); return; }
+  if (t.classList.contains('ln') && q.t === 'order') { const k = +t.dataset.k, on = t.querySelector('.on'); if (window.__ord.includes(k)) return; window.__ord.push(k); on.hidden = false; on.textContent = window.__ord.length; return; }
+});
+document.addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const k = e.key.toLowerCase();
+  if (k === 'arrowleft') { e.preventDefault(); go(1); }
+  else if (k === 'arrowright') { e.preventDefault(); go(-1); }
+  else if (k === ' ' && !(e.target.closest && e.target.closest('button'))) { e.preventDefault(); reveal(); }
+  else if (k === 't') startTimer();
+  else if (k === 'n') { si = (si + 1) % S.length; qi = 0; setHash(); render(); }
+  else if (k === 'f') $('#fsBtn').click();
+});
+window.addEventListener('hashchange', () => { const f = S.findIndex(s => s.id === location.hash.slice(1)); if (f >= 0 && f !== si) { si = f; qi = 0; render(); } });
+render();
+}
+</script>
+</body>
+</html>
